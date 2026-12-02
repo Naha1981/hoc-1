@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Navbar } from "@/components/Navbar";
 import { Reveal } from "@/components/Reveal";
 import { BackToTop } from "@/components/BackToTop";
+import { projects } from "@/data/projects";
 import { ScrollProgress } from "@/components/ScrollProgress";
 import heroPeopleImg from "@/assets/hero-people.jpg";
 import heroHandsImg from "@/assets/hero-hands.jpg";
@@ -506,7 +507,7 @@ export function Index() {
                 <a href="/projects" className="mt-6 flex items-center justify-between gap-4 rounded-2xl border border-accent/60 bg-accent/10 p-5 max-w-2xl hover:bg-accent/20 transition-colors">
                   <span className="text-sm font-medium tracking-tight">
                     <span className="text-[10px] uppercase tracking-[0.25em] text-accent font-semibold block mb-1">Latest</span>
-                    SASL &amp; Cultural Lead for Sign Your Clan — Most Awarded Campaign, iPendoring Awards 2026
+                    SASL &amp; Cultural Lead for Sign Your Clan — Castle Milk Stout × Retroviral
                   </span>
                   <span aria-hidden className="text-accent">→</span>
                 </a>
@@ -530,46 +531,67 @@ export function Index() {
         </div>
       </section>
 
-      {/* SIGN YOUR CLAN - LATEST PROJECT */}
-      <section aria-label="Latest project" className="container-x pb-4">
-        <Reveal>
-          <div className="relative overflow-hidden rounded-[2.5rem] border border-border bg-card p-8 md:p-14">
-            <div className="absolute -top-24 -right-24 h-72 w-72 rounded-full bg-accent/30 blur-3xl pointer-events-none" />
-            <div className="relative grid lg:grid-cols-2 gap-10 items-center">
-              <div>
-                <div className="text-xs uppercase tracking-[0.25em] text-accent">Latest project</div>
-                <h2 className="mt-4 font-display text-3xl md:text-5xl font-semibold tracking-tight leading-[1.05]">
-                  Sign Your Clan
-                </h2>
-                <p className="mt-3 text-sm uppercase tracking-[0.18em] text-muted-foreground font-semibold">
-                  The Most Awarded Campaign at the iPendoring Awards 2026
-                </p>
-                <p className="mt-4 text-muted-foreground leading-relaxed max-w-md">
-                  With Retroviral and Castle Milk Stout, we led the SASL and cultural direction - the first-ever SASL signs for African clan names. 10 awards. One unforgettable night.
-                </p>
-                <div className="mt-8 flex flex-wrap gap-4">
-                  <a href="/projects" className="group inline-flex items-center gap-2 rounded-full bg-foreground text-background px-6 py-3.5 text-sm font-semibold hover:scale-[1.03] active:scale-[0.97] transition-all">
-                    View Project
-                    <span aria-hidden className="transition-transform group-hover:translate-x-1">→</span>
-                  </a>
-                  <a href="/gallery" className="group inline-flex items-center gap-2 rounded-full border border-foreground px-6 py-3.5 text-sm font-semibold hover:bg-foreground hover:text-background active:scale-[0.97] transition-all">
-                    View Gallery
-                    <span aria-hidden className="transition-transform group-hover:translate-x-1">→</span>
-                  </a>
+      {/* BIG PROJECT LURE STRIPS - one per project in src/data/projects.ts */}
+      {projects.map((project) => (
+        <section key={project.slug} aria-label={`${project.name} project`} className="container-x pb-4">
+          <Reveal>
+            <div className="relative overflow-hidden rounded-[2.5rem] border border-border bg-card p-8 md:p-14">
+              <div className="absolute -top-24 -right-24 h-72 w-72 rounded-full bg-accent/30 blur-3xl pointer-events-none" />
+              <div className="relative grid lg:grid-cols-2 gap-10 items-center">
+                <div>
+                  <div className="text-xs uppercase tracking-[0.25em] text-accent">Latest project</div>
+                  <h2 className="mt-4 font-display text-3xl md:text-5xl font-semibold tracking-tight leading-[1.05]">
+                    {project.name}
+                  </h2>
+                  <p className="mt-3 text-sm uppercase tracking-[0.18em] text-muted-foreground font-semibold">
+                    {project.tagline}
+                  </p>
+                  <p className="mt-4 text-muted-foreground leading-relaxed max-w-md">
+                    {project.summary}
+                  </p>
+                  <div className="mt-8 flex flex-wrap gap-4">
+                    <a href={`/projects/${project.slug}`} className="group inline-flex items-center gap-2 rounded-full bg-foreground text-background px-6 py-3.5 text-sm font-semibold hover:scale-[1.03] active:scale-[0.97] transition-all">
+                      View Project
+                      <span aria-hidden className="transition-transform group-hover:translate-x-1">→</span>
+                    </a>
+                    <a href="/gallery" className="group inline-flex items-center gap-2 rounded-full border border-foreground px-6 py-3.5 text-sm font-semibold hover:bg-foreground hover:text-background active:scale-[0.97] transition-all">
+                      View Gallery
+                      <span aria-hidden className="transition-transform group-hover:translate-x-1">→</span>
+                    </a>
+                  </div>
                 </div>
+                {project.video ? (
+                  <a href={`/projects/${project.slug}`} className="group relative aspect-video overflow-hidden rounded-[2rem] border border-border shadow-[var(--shadow-lift)] bg-foreground" aria-label={`Watch the ${project.name} campaign film`}>
+                    <video
+                      src={project.video.src}
+                      autoPlay
+                      muted
+                      loop
+                      playsInline
+                      preload="metadata"
+                      className="h-full w-full object-cover"
+                    />
+                    <span className="absolute inset-0 grid place-items-center">
+                      <span className="grid place-items-center h-16 w-16 rounded-full bg-background/90 text-foreground shadow-[var(--shadow-lift)] transition-transform duration-300 group-hover:scale-110">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+                      </span>
+                    </span>
+                  </a>
+                ) : (
+                  <a href={`/projects/${project.slug}`} className="group relative aspect-[4/3] overflow-hidden rounded-[2rem] border border-border shadow-[var(--shadow-lift)]">
+                    <img
+                      src={project.hero.src}
+                      alt={project.hero.alt}
+                      loading="lazy"
+                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                  </a>
+                )}
               </div>
-              <a href="/projects" className="group relative aspect-[4/3] overflow-hidden rounded-[2rem] border border-border shadow-[var(--shadow-lift)]">
-                <img
-                  src="/projects/awards-1.jpg"
-                  alt="The Sign Your Clan team on stage with their trophies at the iPendoring Awards 2026"
-                  loading="lazy"
-                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                />
-              </a>
             </div>
-          </div>
-        </Reveal>
-      </section>
+          </Reveal>
+        </section>
+      ))}
 
       {/* FINAL CTA + CONTACT FORM */}
       <section id="contact" className="container-x py-28 scroll-mt-24">
@@ -649,7 +671,7 @@ export function Index() {
               </ul>
               <div className="mt-8 text-[10px] uppercase tracking-[0.25em] text-accent">Featured Work</div>
               <ul className="mt-4 space-y-3 text-sm text-background/80">
-                <li><a href="https://signyourmclan.co.za" target="_blank" rel="noopener noreferrer" className="hover:text-accent transition-colors">Sign Your Clan — Most Awarded Campaign, iPendoring 2026</a></li>
+                <li><a href="https://signyourclan.co.za" target="_blank" rel="noopener noreferrer" className="hover:text-accent transition-colors">Sign Your Clan — Castle Milk Stout × Retroviral</a></li>
               </ul>
             </div>
             <div className="md:col-span-4">
