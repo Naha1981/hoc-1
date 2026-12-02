@@ -1,8 +1,15 @@
 import { Navbar } from "@/components/Navbar";
 import { Reveal } from "@/components/Reveal";
 import { projects } from "@/data/projects";
+import { useSeo } from "@/hooks/use-seo";
 
 export function Projects() {
+  useSeo({
+    title: "Projects",
+    description:
+      "Hands On Creatives projects: SASL and cultural direction for brand campaigns, including Sign Your Clan for Castle Milk Stout with Retroviral - iPendoring Awards 2026.",
+    path: "/projects",
+  });
   return (
     <div className="min-h-screen bg-background text-foreground">
       <Navbar />
@@ -10,7 +17,7 @@ export function Projects() {
         <Reveal>
           <div className="text-xs uppercase tracking-[0.2em] text-accent">Projects</div>
           <h1 className="mt-3 font-display text-4xl md:text-6xl font-semibold tracking-tight leading-tight">
-            Work that moved the needle.
+            Sign Your Clan and the work around it.
           </h1>
           <p className="mt-4 text-xl md:text-2xl font-display tracking-tight text-muted-foreground max-w-3xl">
             Every big project gets its own story. Pick one.

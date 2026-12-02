@@ -3,10 +3,33 @@ import { Navbar } from "@/components/Navbar";
 import { Reveal } from "@/components/Reveal";
 import { NotFound } from "@/pages/NotFound";
 import { getProject } from "@/data/projects";
+import { useSeo } from "@/hooks/use-seo";
 
 export function ProjectDetail() {
   const { slug } = useParams<{ slug: string }>();
   const project = slug ? getProject(slug) : undefined;
+
+  useSeo({
+    title: project ? `${project.name} - ${project.client}` : "Project",
+    description: project
+      ? `${project.name}: Hands On Creatives led the SASL and cultural direction for ${project.client}'s ${project.name} campaign with ${project.agency} - iPendoring Awards 2026. The first-ever SASL signs for African clan names.`
+      : "Hands On Creatives project.",
+    path: `/projects/${project?.slug ?? ""}`,
+    jsonLd: project
+      ? {
+          "@context": "https://schema.org",
+          "@type": "CreativeWork",
+          name: project.name,
+          url: `https://www.handsoncreatives.co.za/projects/${project.slug}`,
+          about: "South African Sign Language (SASL) and cultural direction",
+          client: { "@type": "Brand", name: project.client },
+          creator: [
+            { "@type": "Organization", name: "Hands On Creatives", url: "https://www.handsoncreatives.co.za", founder: { "@type": "Person", name: "Mmatlou Moloto" } },
+            { "@type": "Organization", name: project.agency },
+          ],
+        }
+      : undefined,
+  });
 
   if (!project) return <NotFound />;
 
