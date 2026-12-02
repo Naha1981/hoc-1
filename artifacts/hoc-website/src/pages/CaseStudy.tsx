@@ -1,8 +1,15 @@
 import { Navbar } from "@/components/Navbar";
 import { Reveal } from "@/components/Reveal";
 import classroomImg from "@/assets/mmatlou-child.png";
+import { useSeo } from "@/hooks/use-seo";
 
 export function CaseStudy() {
+  useSeo({
+    title: "Case Study - Hands On Kidz, SASL Reading Tools for Deaf Children",
+    description:
+      "Hands On Kidz: a Hands On Creatives case study. Deaf children deserve reading tools built for them - SASL-first learning, not adapted from hearing models.",
+    path: "/case-study",
+  });
   return (
     <div className="min-h-screen bg-background text-foreground">
       <Navbar />

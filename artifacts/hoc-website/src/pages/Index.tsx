@@ -8,6 +8,7 @@ import heroPeopleImg from "@/assets/hero-people.jpg";
 import heroHandsImg from "@/assets/hero-hands.jpg";
 import systemDiagramImg from "@/assets/system-diagram.jpg";
 import founderImg from "@/assets/mmatlou.jpg";
+import { useSeo } from "@/hooks/use-seo";
 import classroomImg from "@/assets/mmatlou-child.png";
 import teamMeetingImg from "@/assets/team-meeting.jpg";
 import logoMtn from "@/assets/logos/mtn.svg";
@@ -212,6 +213,23 @@ function ContactForm() {
 }
 
 export function Index() {
+  useSeo({
+    title: "Hands On Creatives | SASL-Led Strategy Consulting",
+    description:
+      "We design systems that integrate South African Sign Language (SASL) into institutions at scale. SASL and Cultural Lead on Sign Your Clan (Castle Milk Stout x Retroviral), the most awarded campaign at the iPendoring Awards 2026.",
+    path: "/",
+    jsonLd: {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      name: "Hands On Creatives",
+      url: "https://www.handsoncreatives.co.za",
+      description:
+        "SASL-led strategy consulting: South African Sign Language integration, Deaf cultural training and inclusive communication for institutions.",
+      founder: { "@type": "Person", name: "Mmatlou Moloto" },
+      areaServed: "South Africa",
+      sameAs: ["https://signyourclan.co.za"],
+    },
+  });
   return (
     <div id="top" className="min-h-screen bg-background text-foreground">
       <Navbar />

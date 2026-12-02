@@ -1,5 +1,6 @@
 import { Navbar } from "@/components/Navbar";
 import { Reveal } from "@/components/Reveal";
+import { useSeo } from "@/hooks/use-seo";
 
 const awards = [
   { src: "/projects/awards-1.jpg", alt: "The Sign Your Clan team on stage with their trophies at the iPendoring Awards 2026" },
@@ -31,6 +32,12 @@ function Grid({ photos }: { photos: { src: string; alt: string }[] }) {
 }
 
 export function Gallery() {
+  useSeo({
+    title: "Gallery - Sign Your Clan at the iPendoring Awards 2026",
+    description:
+      "Photos and film from Sign Your Clan: awards night at the iPendoring Awards 2026 and behind the scenes on the Castle Milk Stout campaign with Retroviral and Hands On Creatives.",
+    path: "/gallery",
+  });
   return (
     <div className="min-h-screen bg-background text-foreground">
       <Navbar />

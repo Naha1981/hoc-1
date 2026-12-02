@@ -34,11 +34,13 @@ export function useSeo({
   description,
   path,
   jsonLd,
+  robots,
 }: {
   title: string;
   description: string;
   path: string;
   jsonLd?: object;
+  robots?: string;
 }) {
   useEffect(() => {
     const fullTitle = title.includes(SITE) ? title : `${title} | ${SITE}`;
@@ -51,6 +53,7 @@ export function useSeo({
     setMeta('meta[name="twitter:title"]', "content", fullTitle);
     setMeta('meta[name="twitter:description"]', "content", description);
     setLink("canonical", url);
+    if (robots) setMeta('meta[name="robots"]', "content", robots);
 
     let script: HTMLScriptElement | null = null;
     if (jsonLd) {

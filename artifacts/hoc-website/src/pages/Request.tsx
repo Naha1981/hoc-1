@@ -1,8 +1,15 @@
 import { useState } from "react";
 import { Navbar } from "@/components/Navbar";
 import { Reveal } from "@/components/Reveal";
+import { useSeo } from "@/hooks/use-seo";
 
 export function Request() {
+  useSeo({
+    title: "Request a Review - Work With Hands On Creatives",
+    description:
+      "Request a review from Hands On Creatives. We work with organisations ready to integrate South African Sign Language and inclusion into their systems.",
+    path: "/request",
+  });
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
 
   return (

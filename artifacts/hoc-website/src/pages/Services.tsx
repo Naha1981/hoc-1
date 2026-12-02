@@ -5,6 +5,7 @@ import heroPeopleImg from "@/assets/hero-people.jpg";
 import heroHandsImg from "@/assets/hero-hands.jpg";
 import systemDiagramImg from "@/assets/system-diagram.jpg";
 import teamMeetingImg from "@/assets/team-meeting.jpg";
+import { useSeo } from "@/hooks/use-seo";
 
 const serviceCards = [
   {
@@ -30,6 +31,31 @@ const serviceCards = [
 ];
 
 export function Services() {
+  useSeo({
+    title: "Services - SASL Integration, Sign Language Training & Inclusion Strategy",
+    description:
+      "Hands On Creatives services: South African Sign Language (SASL) integration, Deaf cultural training and inclusive communication strategy for institutions across South Africa.",
+    path: "/services",
+    jsonLd: {
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      itemListElement: serviceCards.map((c, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        item: {
+          "@type": "Service",
+          name: c.title,
+          description: c.body,
+          provider: {
+            "@type": "Organization",
+            name: "Hands On Creatives",
+            url: "https://www.handsoncreatives.co.za",
+          },
+          areaServed: "South Africa",
+        },
+      })),
+    },
+  });
   const [activeCard, setActiveCard] = useState<number | null>(null);
 
   return (
