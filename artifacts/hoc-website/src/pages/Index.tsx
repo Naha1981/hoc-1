@@ -118,7 +118,7 @@ function ContactForm() {
         <p className="font-semibold text-lg">Enquiry received — thank you.</p>
         <p className="text-sm text-muted-foreground max-w-xs">
           We'll be in touch within 1–2 business days. In the meantime feel free to email us directly at{" "}
-          <a className="underline" href="mailto:admin@handsoncreatives.co.za">admin@handsoncreatives.co.za</a>.
+          <a className="underline inline-flex items-center min-h-[44px]" href="mailto:admin@handsoncreatives.co.za">admin@handsoncreatives.co.za</a>.
         </p>
         <button
           onClick={() => setStatus("idle")}
@@ -148,7 +148,7 @@ function ContactForm() {
             type="text"
             maxLength={100}
             placeholder="Your full name"
-            className="mt-2 w-full rounded-lg border border-border bg-background px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-accent"
+            className="mt-2 min-h-[44px] w-full rounded-lg border border-border bg-background px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-accent"
           />
         </label>
         <label className="block">
@@ -158,7 +158,7 @@ function ContactForm() {
             type="text"
             maxLength={120}
             placeholder="Company or institution"
-            className="mt-2 w-full rounded-lg border border-border bg-background px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-accent"
+            className="mt-2 min-h-[44px] w-full rounded-lg border border-border bg-background px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-accent"
           />
         </label>
       </div>
@@ -170,7 +170,7 @@ function ContactForm() {
           name="email"
           type="email"
           placeholder="you@organisation.com"
-          className="mt-2 w-full rounded-lg border border-border bg-background px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-accent"
+          className="mt-2 min-h-[44px] w-full rounded-lg border border-border bg-background px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-accent"
         />
       </label>
 
@@ -182,7 +182,7 @@ function ContactForm() {
           rows={4}
           maxLength={1500}
           placeholder="Describe the challenge or opportunity you'd like us to help with…"
-          className="mt-2 w-full rounded-lg border border-border bg-background px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-accent resize-none"
+          className="mt-2 min-h-[44px] w-full rounded-lg border border-border bg-background px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-accent resize-none"
         />
         <span className="mt-1 block text-[10px] text-muted-foreground text-right">Max 1 500 characters</span>
       </label>
@@ -190,7 +190,7 @@ function ContactForm() {
       {status === "error" && (
         <p className="mt-3 text-sm text-red-600">
           Something went wrong — please try again or email{" "}
-          <a className="underline" href="mailto:admin@handsoncreatives.co.za">admin@handsoncreatives.co.za</a> directly.
+          <a className="underline inline-flex items-center min-h-[44px]" href="mailto:admin@handsoncreatives.co.za">admin@handsoncreatives.co.za</a> directly.
         </p>
       )}
 
@@ -206,7 +206,7 @@ function ContactForm() {
       </button>
 
       <p className="mt-3 text-[11px] text-muted-foreground text-center">
-        Or email <a className="underline" href="mailto:admin@handsoncreatives.co.za">admin@handsoncreatives.co.za</a> directly.
+        Or email <a className="underline inline-flex items-center min-h-[44px]" href="mailto:admin@handsoncreatives.co.za">admin@handsoncreatives.co.za</a> directly.
       </p>
     </form>
   );
