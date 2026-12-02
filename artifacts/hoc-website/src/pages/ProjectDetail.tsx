@@ -31,6 +31,14 @@ export function ProjectDetail() {
           ],
           award: "Most Awarded Campaign, iPendoring Awards 2026 - 10 awards",
           },
+          {
+            "@type": "FAQPage",
+            mainEntity: project.qa.map((item) => ({
+              "@type": "Question",
+              name: item.q,
+              acceptedAnswer: { "@type": "Answer", text: item.a },
+            })),
+          },
           ...(project.video
             ? [{
                 "@type": "VideoObject",
@@ -133,6 +141,23 @@ export function ProjectDetail() {
                 </a>
               ))}
             </div>
+          </div>
+        </Reveal>
+
+        <Reveal delay={225}>
+          <div className="mt-16 max-w-3xl">
+            <div className="text-xs uppercase tracking-[0.2em] text-accent">Case study Q&amp;A</div>
+            <h2 className="mt-3 font-display text-3xl md:text-4xl font-semibold tracking-tight">
+              {project.name}, in short.
+            </h2>
+            <dl className="mt-8 space-y-6">
+              {project.qa.map((item) => (
+                <div key={item.q} className="rounded-2xl border border-border bg-card p-6">
+                  <dt className="text-base font-semibold tracking-tight">{item.q}</dt>
+                  <dd className="mt-2 text-muted-foreground leading-relaxed">{item.a}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
         </Reveal>
 

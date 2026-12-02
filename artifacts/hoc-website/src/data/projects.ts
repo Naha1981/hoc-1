@@ -22,6 +22,7 @@ export interface Project {
   story: string[];
   storyKicker?: string;
   links: ProjectLink[];
+  qa: { q: string; a: string }[];
   galleryTitle: string;
   gallery: ProjectGalleryImage[];
   hero: ProjectGalleryImage;
@@ -60,6 +61,24 @@ export const projects: Project[] = [
       {
         label: "Read the Story",
         href: "https://www.bizcommunity.com/article/castle-milk-stout-backs-first-sasl-signs-for-african-clan-names-297917a",
+      },
+    ],
+    qa: [
+      {
+        q: "Who is behind Sign Your Clan?",
+        a: "Sign Your Clan was created by Retroviral for Castle Milk Stout. Hands On Creatives was the SASL & Cultural Lead - the South African Sign Language expert behind the campaign.",
+      },
+      {
+        q: "What is Sign Your Clan?",
+        a: "Sign Your Clan is the Castle Milk Stout campaign that created the first-ever SASL signs for African clan names, ensuring authentic Deaf representation and turning heritage into a language everyone could sign, feel and celebrate.",
+      },
+      {
+        q: "What did Sign Your Clan win at the iPendoring Awards 2026?",
+        a: "Sign Your Clan took home 10 awards at the iPendoring Awards 2026 - 2 Golds, 4 Silvers, 1 Craft Gold and 3 Craft Certificates across Film, Design, Digital and Live Communications - making it the most awarded campaign of the entire night.",
+      },
+      {
+        q: "What was Hands On Creatives' role in Sign Your Clan?",
+        a: "Hands On Creatives led the South African Sign Language and cultural direction: creating the first-ever SASL signs for African clan names, vetted and approved by the Pan South African Language Board (PanSALB).",
       },
     ],
     galleryTitle: "Awards night, iPendoring 2026.",
