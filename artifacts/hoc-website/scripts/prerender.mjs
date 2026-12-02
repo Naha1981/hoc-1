@@ -126,7 +126,7 @@ const shell = readFileSync("dist/index.html", "utf8");
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 
 function setMeta(html, selector, content) {
-  const re = new RegExp(`(<meta ${selector} content=")[^"]*(")`);
+  const re = new RegExp(`(<meta ${selector}\\s+content=")[^"]*(")`);
   return html.replace(re, `$1${esc(content)}$2`);
 }
 

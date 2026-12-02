@@ -171,7 +171,7 @@ export function ProjectDetail() {
                     {project.galleryTitle}
                   </h2>
                 </div>
-                <a href="/gallery" className="group inline-flex items-center gap-2 text-sm font-semibold hover:text-accent transition-colors">
+                <a href="/gallery" className="group inline-flex items-center gap-2 text-sm font-semibold hover:text-accent transition-colors min-h-[44px]">
                   View full gallery
                   <span className="transition-transform group-hover:translate-x-1">→</span>
                 </a>
@@ -193,7 +193,7 @@ export function ProjectDetail() {
         )}
 
         <Reveal delay={300}>
-          <a href="/projects" className="mt-16 inline-flex items-center gap-2 text-sm font-semibold hover:text-accent transition-colors">
+          <a href="/projects" className="mt-16 inline-flex items-center gap-2 text-sm font-semibold hover:text-accent transition-colors min-h-[44px]">
             <span aria-hidden>←</span> All projects
           </a>
         </Reveal>

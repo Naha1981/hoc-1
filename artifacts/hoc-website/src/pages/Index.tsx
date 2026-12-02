@@ -614,8 +614,8 @@ export function Index() {
                 </h2>
                 <p className="mt-6 text-background/70 max-w-md">For organisations ready to move beyond visibility — and into structure.</p>
                 <ul className="mt-8 space-y-3 text-background/80 text-sm">
-                  <li className="flex items-center gap-3"><span className="h-1.5 w-1.5 rounded-full bg-accent" /> <a href="mailto:admin@handsoncreatives.co.za" className="hover:text-accent transition-colors">admin@handsoncreatives.co.za</a></li>
-                  <li className="flex items-center gap-3"><span className="h-1.5 w-1.5 rounded-full bg-accent" /> <a href="tel:+27784708240" className="hover:text-accent transition-colors">+27 78 470 8240</a></li>
+                  <li className="flex items-center gap-3"><span className="h-1.5 w-1.5 rounded-full bg-accent" /> <a href="mailto:admin@handsoncreatives.co.za" className="hover:text-accent transition-colors inline-flex items-center min-h-[44px]">admin@handsoncreatives.co.za</a></li>
+                  <li className="flex items-center gap-3"><span className="h-1.5 w-1.5 rounded-full bg-accent" /> <a href="tel:+27784708240" className="hover:text-accent transition-colors inline-flex items-center min-h-[44px]">+27 78 470 8240</a></li>
                   <li className="flex items-center gap-3"><span className="h-1.5 w-1.5 rounded-full bg-accent" /> Sinosteel Plaza, Johannesburg, South Africa</li>
                 </ul>
               </div>
@@ -671,21 +671,21 @@ export function Index() {
             <div className="md:col-span-3">
               <div className="text-[10px] uppercase tracking-[0.25em] text-accent">Explore</div>
               <ul className="mt-5 space-y-3 text-sm text-background/80">
-                <li><a href="#capabilities" className="hover:text-accent transition-colors">What We Do</a></li>
-                <li><a href="#product" className="hover:text-accent transition-colors">Product</a></li>
-                <li><a href="#approach" className="hover:text-accent transition-colors">Approach</a></li>
-                <li><a href="#about" className="hover:text-accent transition-colors">Founder</a></li>
+                <li><a href="#capabilities" className="hover:text-accent transition-colors inline-flex items-center min-h-[44px]">What We Do</a></li>
+                <li><a href="#product" className="hover:text-accent transition-colors inline-flex items-center min-h-[44px]">Product</a></li>
+                <li><a href="#approach" className="hover:text-accent transition-colors inline-flex items-center min-h-[44px]">Approach</a></li>
+                <li><a href="#about" className="hover:text-accent transition-colors inline-flex items-center min-h-[44px]">Founder</a></li>
               </ul>
               <div className="mt-8 text-[10px] uppercase tracking-[0.25em] text-accent">Featured Work</div>
               <ul className="mt-4 space-y-3 text-sm text-background/80">
-                <li><a href="https://signyourclan.co.za" target="_blank" rel="noopener noreferrer" className="hover:text-accent transition-colors">Sign Your Clan — Most Awarded Campaign, iPendoring 2026</a></li>
+                <li><a href="https://signyourclan.co.za" target="_blank" rel="noopener noreferrer" className="hover:text-accent transition-colors inline-flex items-center min-h-[44px]">Sign Your Clan — Most Awarded Campaign, iPendoring 2026</a></li>
               </ul>
             </div>
             <div className="md:col-span-4">
               <div className="text-[10px] uppercase tracking-[0.25em] text-accent">Contact</div>
               <ul className="mt-5 space-y-3 text-sm text-background/80">
-                <li><a href="mailto:admin@handsoncreatives.co.za" className="hover:text-accent transition-colors">admin@handsoncreatives.co.za</a></li>
-                <li><a href="tel:+27784708240" className="hover:text-accent transition-colors">+27 78 470 8240</a></li>
+                <li><a href="mailto:admin@handsoncreatives.co.za" className="hover:text-accent transition-colors inline-flex items-center min-h-[44px]">admin@handsoncreatives.co.za</a></li>
+                <li><a href="tel:+27784708240" className="hover:text-accent transition-colors inline-flex items-center min-h-[44px]">+27 78 470 8240</a></li>
                 <li>Sinosteel Plaza, Johannesburg, South Africa</li>
               </ul>
               <a href="#contact" className="mt-6 inline-flex items-center gap-2 rounded-full bg-accent text-accent-foreground px-5 py-3 text-sm font-medium hover:scale-[1.03] transition-transform">
