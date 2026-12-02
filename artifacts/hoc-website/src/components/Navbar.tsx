@@ -107,7 +107,7 @@ export function Navbar() {
                 onClick={() => setMenuOpen((o) => !o)}
                 aria-label={menuOpen ? "Close menu" : "Open menu"}
                 aria-expanded={menuOpen}
-                className="md:hidden flex flex-col items-center justify-center h-10 w-10 rounded-full border border-border bg-background/60 gap-[5px] transition-colors hover:bg-accent/20"
+                className="md:hidden flex flex-col items-center justify-center h-11 w-11 rounded-full border border-border bg-background/60 gap-[5px] transition-colors hover:bg-accent/20"
               >
                 <span
                   className={`block h-[1.5px] w-5 bg-foreground rounded-full transition-all duration-300 ${
@@ -130,7 +130,7 @@ export function Navbar() {
               <a
                 href="/#contact"
                 onClick={(e) => handleLinkClick(e, "/#contact", true)}
-                className="hidden md:inline-flex group relative items-center gap-2 rounded-full bg-foreground text-background px-5 py-2.5 text-sm font-semibold tracking-wide overflow-hidden hover:scale-[1.03] hover:shadow-[var(--shadow-lift)] active:scale-[0.97] transition-all"
+                className="hidden md:inline-flex group relative items-center gap-2 rounded-full bg-foreground text-background px-5 py-3 text-sm font-semibold tracking-wide overflow-hidden hover:scale-[1.03] hover:shadow-[var(--shadow-lift)] active:scale-[0.97] transition-all"
               >
                 <span className="absolute inset-0 shine opacity-0 group-hover:opacity-100 transition-opacity" />
                 <span className="relative">Get a Quote</span>
