@@ -10,9 +10,9 @@ export function ProjectDetail() {
   const project = slug ? getProject(slug) : undefined;
 
   useSeo({
-    title: project ? `${project.name} - ${project.client}` : "Project",
+    title: project ? `${project.name} - ${project.tagline}` : "Project",
     description: project
-      ? `${project.name}: Hands On Creatives led the SASL and cultural direction for ${project.client}'s ${project.name} campaign with ${project.agency} - iPendoring Awards 2026. The first-ever SASL signs for African clan names.`
+      ? `${project.name} - ${project.tagline} Hands On Creatives was the SASL & Cultural Lead on the ${project.client} campaign by ${project.agency}: the first-ever SASL signs for African clan names.`
       : "Hands On Creatives project.",
     path: `/projects/${project?.slug ?? ""}`,
     jsonLd: project

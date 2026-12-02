@@ -507,7 +507,7 @@ export function Index() {
                 <a href="/projects" className="mt-6 flex items-center justify-between gap-4 rounded-2xl border border-accent/60 bg-accent/10 p-5 max-w-2xl hover:bg-accent/20 transition-colors">
                   <span className="text-sm font-medium tracking-tight">
                     <span className="text-[10px] uppercase tracking-[0.25em] text-accent font-semibold block mb-1">Latest</span>
-                    SASL &amp; Cultural Lead for Sign Your Clan — Castle Milk Stout × Retroviral
+                    SASL &amp; Cultural Lead for Sign Your Clan — Most Awarded Campaign, iPendoring Awards 2026
                   </span>
                   <span aria-hidden className="text-accent">→</span>
                 </a>
@@ -671,7 +671,7 @@ export function Index() {
               </ul>
               <div className="mt-8 text-[10px] uppercase tracking-[0.25em] text-accent">Featured Work</div>
               <ul className="mt-4 space-y-3 text-sm text-background/80">
-                <li><a href="https://signyourclan.co.za" target="_blank" rel="noopener noreferrer" className="hover:text-accent transition-colors">Sign Your Clan — Castle Milk Stout × Retroviral</a></li>
+                <li><a href="https://signyourclan.co.za" target="_blank" rel="noopener noreferrer" className="hover:text-accent transition-colors">Sign Your Clan — Most Awarded Campaign, iPendoring 2026</a></li>
               </ul>
             </div>
             <div className="md:col-span-4">
