@@ -4,6 +4,7 @@ import logo from "@/assets/hoc-logo.jpg";
 const links = [
   { href: "/", label: "Home", anchor: false },
   { href: "/services", label: "What We Do", anchor: false },
+  { href: "/projects", label: "Projects", anchor: false },
   { href: "/#about", label: "About Founder", anchor: true },
   { href: "/#about", label: "Meet the Team", anchor: true },
   { href: "/#contact", label: "Contact Us", anchor: true },

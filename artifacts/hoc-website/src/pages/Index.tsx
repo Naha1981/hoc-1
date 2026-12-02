@@ -503,6 +503,14 @@ export function Index() {
                   ))}
                 </div>
 
+                <a href="/projects" className="mt-6 flex items-center justify-between gap-4 rounded-2xl border border-accent/60 bg-accent/10 p-5 max-w-2xl hover:bg-accent/20 transition-colors">
+                  <span className="text-sm font-medium tracking-tight">
+                    <span className="text-[10px] uppercase tracking-[0.25em] text-accent font-semibold block mb-1">Latest</span>
+                    SASL &amp; Cultural Lead for Sign Your Clan — Most Awarded Campaign, iPendoring Awards 2026
+                  </span>
+                  <span aria-hidden className="text-accent">→</span>
+                </a>
+
                 <blockquote className="mt-8 rounded-2xl border-l-4 border-accent bg-card p-6 max-w-2xl">
                   <p className="font-display text-xl tracking-tight leading-snug">
                     "Inclusion is not a campaign. It's an operating system - and SASL is its interface."
@@ -520,6 +528,47 @@ export function Index() {
             </Reveal>
           </div>
         </div>
+      </section>
+
+      {/* SIGN YOUR CLAN - LATEST PROJECT */}
+      <section aria-label="Latest project" className="container-x pb-4">
+        <Reveal>
+          <div className="relative overflow-hidden rounded-[2.5rem] border border-border bg-card p-8 md:p-14">
+            <div className="absolute -top-24 -right-24 h-72 w-72 rounded-full bg-accent/30 blur-3xl pointer-events-none" />
+            <div className="relative grid lg:grid-cols-2 gap-10 items-center">
+              <div>
+                <div className="text-xs uppercase tracking-[0.25em] text-accent">Latest project</div>
+                <h2 className="mt-4 font-display text-3xl md:text-5xl font-semibold tracking-tight leading-[1.05]">
+                  Sign Your Clan
+                </h2>
+                <p className="mt-3 text-sm uppercase tracking-[0.18em] text-muted-foreground font-semibold">
+                  The Most Awarded Campaign at the iPendoring Awards 2026
+                </p>
+                <p className="mt-4 text-muted-foreground leading-relaxed max-w-md">
+                  With Retroviral and Castle Milk Stout, we led the SASL and cultural direction - the first-ever SASL signs for African clan names. 10 awards. One unforgettable night.
+                </p>
+                <div className="mt-8 flex flex-wrap gap-4">
+                  <a href="/projects" className="group inline-flex items-center gap-2 rounded-full bg-foreground text-background px-6 py-3.5 text-sm font-semibold hover:scale-[1.03] active:scale-[0.97] transition-all">
+                    View Project
+                    <span aria-hidden className="transition-transform group-hover:translate-x-1">→</span>
+                  </a>
+                  <a href="/gallery" className="group inline-flex items-center gap-2 rounded-full border border-foreground px-6 py-3.5 text-sm font-semibold hover:bg-foreground hover:text-background active:scale-[0.97] transition-all">
+                    View Gallery
+                    <span aria-hidden className="transition-transform group-hover:translate-x-1">→</span>
+                  </a>
+                </div>
+              </div>
+              <a href="/projects" className="group relative aspect-[4/3] overflow-hidden rounded-[2rem] border border-border shadow-[var(--shadow-lift)]">
+                <img
+                  src="/projects/awards-1.jpg"
+                  alt="The Sign Your Clan team on stage with their trophies at the iPendoring Awards 2026"
+                  loading="lazy"
+                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+              </a>
+            </div>
+          </div>
+        </Reveal>
       </section>
 
       {/* FINAL CTA + CONTACT FORM */}
@@ -597,6 +646,10 @@ export function Index() {
                 <li><a href="#product" className="hover:text-accent transition-colors">Product</a></li>
                 <li><a href="#approach" className="hover:text-accent transition-colors">Approach</a></li>
                 <li><a href="#about" className="hover:text-accent transition-colors">Founder</a></li>
+              </ul>
+              <div className="mt-8 text-[10px] uppercase tracking-[0.25em] text-accent">Featured Work</div>
+              <ul className="mt-4 space-y-3 text-sm text-background/80">
+                <li><a href="https://signyourmclan.co.za" target="_blank" rel="noopener noreferrer" className="hover:text-accent transition-colors">Sign Your Clan — Most Awarded Campaign, iPendoring 2026</a></li>
               </ul>
             </div>
             <div className="md:col-span-4">
