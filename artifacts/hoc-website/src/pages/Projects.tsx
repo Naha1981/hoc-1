@@ -5,9 +5,9 @@ import { useSeo } from "@/hooks/use-seo";
 
 export function Projects() {
   useSeo({
-    title: "Projects",
+    title: "Projects - Sign Your Clan, iPendoring Awards 2026",
     description:
-      "Hands On Creatives projects: SASL and cultural direction for brand campaigns, including Sign Your Clan for Castle Milk Stout with Retroviral - iPendoring Awards 2026.",
+      "Hands On Creatives projects: Sign Your Clan, the most awarded campaign at the iPendoring Awards 2026 (Pendoring Awards 2026) - SASL and cultural direction for Castle Milk Stout with Retroviral, and more.",
     path: "/projects",
   });
   return (

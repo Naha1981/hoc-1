@@ -12,12 +12,14 @@ export function ProjectDetail() {
   useSeo({
     title: project ? `${project.name} - ${project.tagline}` : "Project",
     description: project
-      ? `${project.name} - ${project.tagline} Hands On Creatives was the SASL & Cultural Lead on the ${project.client} campaign by ${project.agency}: the first-ever SASL signs for African clan names.`
+      ? `${project.name} - the most awarded campaign at the iPendoring Awards 2026 (Pendoring Awards 2026): 10 awards for ${project.agency} and ${project.client}, with Hands On Creatives as SASL & Cultural Lead. The first-ever SASL signs for African clan names.`
       : "Hands On Creatives project.",
     path: `/projects/${project?.slug ?? ""}`,
     jsonLd: project
       ? {
           "@context": "https://schema.org",
+          "@graph": [
+          {
           "@type": "CreativeWork",
           name: project.name,
           url: `https://www.handsoncreatives.co.za/projects/${project.slug}`,
@@ -26,6 +28,18 @@ export function ProjectDetail() {
           creator: [
             { "@type": "Organization", name: "Hands On Creatives", url: "https://www.handsoncreatives.co.za", founder: { "@type": "Person", name: "Mmatlou Moloto" } },
             { "@type": "Organization", name: project.agency },
+          ],
+          award: "Most Awarded Campaign, iPendoring Awards 2026 - 10 awards",
+          },
+          ...(project.video
+            ? [{
+                "@type": "VideoObject",
+                name: project.video.caption,
+                description: `${project.name} campaign film - ${project.client} by ${project.agency}, SASL & Cultural Lead Hands On Creatives. iPendoring Awards 2026.`,
+                contentUrl: `https://www.handsoncreatives.co.za${project.video.src}`,
+                uploadDate: "2026-11-26",
+              }]
+            : []),
           ],
         }
       : undefined,
