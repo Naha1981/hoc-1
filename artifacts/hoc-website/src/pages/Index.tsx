@@ -2,11 +2,13 @@ import { useState } from "react";
 import { Navbar } from "@/components/Navbar";
 import { Reveal } from "@/components/Reveal";
 import { BackToTop } from "@/components/BackToTop";
+import { projects } from "@/data/projects";
 import { ScrollProgress } from "@/components/ScrollProgress";
 import heroPeopleImg from "@/assets/hero-people.jpg";
 import heroHandsImg from "@/assets/hero-hands.jpg";
 import systemDiagramImg from "@/assets/system-diagram.jpg";
 import founderImg from "@/assets/mmatlou.jpg";
+import { useSeo } from "@/hooks/use-seo";
 import classroomImg from "@/assets/mmatlou-child.png";
 import teamMeetingImg from "@/assets/team-meeting.jpg";
 import logoMtn from "@/assets/logos/mtn.svg";
@@ -116,7 +118,7 @@ function ContactForm() {
         <p className="font-semibold text-lg">Enquiry received — thank you.</p>
         <p className="text-sm text-muted-foreground max-w-xs">
           We'll be in touch within 1–2 business days. In the meantime feel free to email us directly at{" "}
-          <a className="underline" href="mailto:admin@handsoncreatives.co.za">admin@handsoncreatives.co.za</a>.
+          <a className="underline inline-flex items-center min-h-[44px]" href="mailto:admin@handsoncreatives.co.za">admin@handsoncreatives.co.za</a>.
         </p>
         <button
           onClick={() => setStatus("idle")}
@@ -146,7 +148,7 @@ function ContactForm() {
             type="text"
             maxLength={100}
             placeholder="Your full name"
-            className="mt-2 w-full rounded-lg border border-border bg-background px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-accent"
+            className="mt-2 min-h-[44px] w-full rounded-lg border border-border bg-background px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-accent"
           />
         </label>
         <label className="block">
@@ -156,7 +158,7 @@ function ContactForm() {
             type="text"
             maxLength={120}
             placeholder="Company or institution"
-            className="mt-2 w-full rounded-lg border border-border bg-background px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-accent"
+            className="mt-2 min-h-[44px] w-full rounded-lg border border-border bg-background px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-accent"
           />
         </label>
       </div>
@@ -168,7 +170,7 @@ function ContactForm() {
           name="email"
           type="email"
           placeholder="you@organisation.com"
-          className="mt-2 w-full rounded-lg border border-border bg-background px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-accent"
+          className="mt-2 min-h-[44px] w-full rounded-lg border border-border bg-background px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-accent"
         />
       </label>
 
@@ -180,7 +182,7 @@ function ContactForm() {
           rows={4}
           maxLength={1500}
           placeholder="Describe the challenge or opportunity you'd like us to help with…"
-          className="mt-2 w-full rounded-lg border border-border bg-background px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-accent resize-none"
+          className="mt-2 min-h-[44px] w-full rounded-lg border border-border bg-background px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-accent resize-none"
         />
         <span className="mt-1 block text-[10px] text-muted-foreground text-right">Max 1 500 characters</span>
       </label>
@@ -188,7 +190,7 @@ function ContactForm() {
       {status === "error" && (
         <p className="mt-3 text-sm text-red-600">
           Something went wrong — please try again or email{" "}
-          <a className="underline" href="mailto:admin@handsoncreatives.co.za">admin@handsoncreatives.co.za</a> directly.
+          <a className="underline inline-flex items-center min-h-[44px]" href="mailto:admin@handsoncreatives.co.za">admin@handsoncreatives.co.za</a> directly.
         </p>
       )}
 
@@ -204,13 +206,19 @@ function ContactForm() {
       </button>
 
       <p className="mt-3 text-[11px] text-muted-foreground text-center">
-        Or email <a className="underline" href="mailto:admin@handsoncreatives.co.za">admin@handsoncreatives.co.za</a> directly.
+        Or email <a className="underline inline-flex items-center min-h-[44px]" href="mailto:admin@handsoncreatives.co.za">admin@handsoncreatives.co.za</a> directly.
       </p>
     </form>
   );
 }
 
 export function Index() {
+  useSeo({
+    title: "Hands On Creatives | SASL-Led Strategy Consulting",
+    description:
+      "We design systems that integrate South African Sign Language into institutions at scale. SASL & Cultural Lead on Sign Your Clan (Castle Milk Stout x Retroviral), iPendoring Awards 2026.",
+    path: "/",
+  });
   return (
     <div id="top" className="min-h-screen bg-background text-foreground">
       <Navbar />
@@ -530,46 +538,67 @@ export function Index() {
         </div>
       </section>
 
-      {/* SIGN YOUR CLAN - LATEST PROJECT */}
-      <section aria-label="Latest project" className="container-x pb-4">
-        <Reveal>
-          <div className="relative overflow-hidden rounded-[2.5rem] border border-border bg-card p-8 md:p-14">
-            <div className="absolute -top-24 -right-24 h-72 w-72 rounded-full bg-accent/30 blur-3xl pointer-events-none" />
-            <div className="relative grid lg:grid-cols-2 gap-10 items-center">
-              <div>
-                <div className="text-xs uppercase tracking-[0.25em] text-accent">Latest project</div>
-                <h2 className="mt-4 font-display text-3xl md:text-5xl font-semibold tracking-tight leading-[1.05]">
-                  Sign Your Clan
-                </h2>
-                <p className="mt-3 text-sm uppercase tracking-[0.18em] text-muted-foreground font-semibold">
-                  The Most Awarded Campaign at the iPendoring Awards 2026
-                </p>
-                <p className="mt-4 text-muted-foreground leading-relaxed max-w-md">
-                  With Retroviral and Castle Milk Stout, we led the SASL and cultural direction - the first-ever SASL signs for African clan names. 10 awards. One unforgettable night.
-                </p>
-                <div className="mt-8 flex flex-wrap gap-4">
-                  <a href="/projects" className="group inline-flex items-center gap-2 rounded-full bg-foreground text-background px-6 py-3.5 text-sm font-semibold hover:scale-[1.03] active:scale-[0.97] transition-all">
-                    View Project
-                    <span aria-hidden className="transition-transform group-hover:translate-x-1">→</span>
-                  </a>
-                  <a href="/gallery" className="group inline-flex items-center gap-2 rounded-full border border-foreground px-6 py-3.5 text-sm font-semibold hover:bg-foreground hover:text-background active:scale-[0.97] transition-all">
-                    View Gallery
-                    <span aria-hidden className="transition-transform group-hover:translate-x-1">→</span>
-                  </a>
+      {/* BIG PROJECT LURE STRIPS - one per project in src/data/projects.ts */}
+      {projects.map((project) => (
+        <section key={project.slug} aria-label={`${project.name} project`} className="container-x pb-4">
+          <Reveal>
+            <div className="relative overflow-hidden rounded-[2.5rem] border border-border bg-card p-8 md:p-14">
+              <div className="absolute -top-24 -right-24 h-72 w-72 rounded-full bg-accent/30 blur-3xl pointer-events-none" />
+              <div className="relative grid lg:grid-cols-2 gap-10 items-center">
+                <div>
+                  <div className="text-xs uppercase tracking-[0.25em] text-accent">Latest project</div>
+                  <h2 className="mt-4 font-display text-3xl md:text-5xl font-semibold tracking-tight leading-[1.05]">
+                    {project.name}
+                  </h2>
+                  <p className="mt-3 text-sm uppercase tracking-[0.18em] text-muted-foreground font-semibold">
+                    {project.tagline}
+                  </p>
+                  <p className="mt-4 text-muted-foreground leading-relaxed max-w-md">
+                    {project.summary}
+                  </p>
+                  <div className="mt-8 flex flex-wrap gap-4">
+                    <a href={`/projects/${project.slug}`} className="group inline-flex items-center gap-2 rounded-full bg-foreground text-background px-6 py-3.5 text-sm font-semibold hover:scale-[1.03] active:scale-[0.97] transition-all">
+                      View Project
+                      <span aria-hidden className="transition-transform group-hover:translate-x-1">→</span>
+                    </a>
+                    <a href="/gallery" className="group inline-flex items-center gap-2 rounded-full border border-foreground px-6 py-3.5 text-sm font-semibold hover:bg-foreground hover:text-background active:scale-[0.97] transition-all">
+                      View Gallery
+                      <span aria-hidden className="transition-transform group-hover:translate-x-1">→</span>
+                    </a>
+                  </div>
                 </div>
+                {project.video ? (
+                  <a href={`/projects/${project.slug}`} className="group relative aspect-video overflow-hidden rounded-[2rem] border border-border shadow-[var(--shadow-lift)] bg-foreground" aria-label={`Watch the ${project.name} campaign film`}>
+                    <video
+                      src={project.video.src}
+                      autoPlay
+                      muted
+                      loop
+                      playsInline
+                      preload="metadata"
+                      className="h-full w-full object-cover"
+                    />
+                    <span className="absolute inset-0 grid place-items-center">
+                      <span className="grid place-items-center h-16 w-16 rounded-full bg-background/90 text-foreground shadow-[var(--shadow-lift)] transition-transform duration-300 group-hover:scale-110">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+                      </span>
+                    </span>
+                  </a>
+                ) : (
+                  <a href={`/projects/${project.slug}`} className="group relative aspect-[4/3] overflow-hidden rounded-[2rem] border border-border shadow-[var(--shadow-lift)]">
+                    <img
+                      src={project.hero.src}
+                      alt={project.hero.alt}
+                      loading="lazy"
+                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                  </a>
+                )}
               </div>
-              <a href="/projects" className="group relative aspect-[4/3] overflow-hidden rounded-[2rem] border border-border shadow-[var(--shadow-lift)]">
-                <img
-                  src="/projects/awards-1.jpg"
-                  alt="The Sign Your Clan team on stage with their trophies at the iPendoring Awards 2026"
-                  loading="lazy"
-                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                />
-              </a>
             </div>
-          </div>
-        </Reveal>
-      </section>
+          </Reveal>
+        </section>
+      ))}
 
       {/* FINAL CTA + CONTACT FORM */}
       <section id="contact" className="container-x py-28 scroll-mt-24">
@@ -585,8 +614,8 @@ export function Index() {
                 </h2>
                 <p className="mt-6 text-background/70 max-w-md">For organisations ready to move beyond visibility — and into structure.</p>
                 <ul className="mt-8 space-y-3 text-background/80 text-sm">
-                  <li className="flex items-center gap-3"><span className="h-1.5 w-1.5 rounded-full bg-accent" /> <a href="mailto:admin@handsoncreatives.co.za" className="hover:text-accent transition-colors">admin@handsoncreatives.co.za</a></li>
-                  <li className="flex items-center gap-3"><span className="h-1.5 w-1.5 rounded-full bg-accent" /> <a href="tel:+27784708240" className="hover:text-accent transition-colors">+27 78 470 8240</a></li>
+                  <li className="flex items-center gap-3"><span className="h-1.5 w-1.5 rounded-full bg-accent" /> <a href="mailto:admin@handsoncreatives.co.za" className="hover:text-accent transition-colors inline-flex items-center min-h-[44px]">admin@handsoncreatives.co.za</a></li>
+                  <li className="flex items-center gap-3"><span className="h-1.5 w-1.5 rounded-full bg-accent" /> <a href="tel:+27784708240" className="hover:text-accent transition-colors inline-flex items-center min-h-[44px]">+27 78 470 8240</a></li>
                   <li className="flex items-center gap-3"><span className="h-1.5 w-1.5 rounded-full bg-accent" /> Sinosteel Plaza, Johannesburg, South Africa</li>
                 </ul>
               </div>
@@ -642,21 +671,21 @@ export function Index() {
             <div className="md:col-span-3">
               <div className="text-[10px] uppercase tracking-[0.25em] text-accent">Explore</div>
               <ul className="mt-5 space-y-3 text-sm text-background/80">
-                <li><a href="#capabilities" className="hover:text-accent transition-colors">What We Do</a></li>
-                <li><a href="#product" className="hover:text-accent transition-colors">Product</a></li>
-                <li><a href="#approach" className="hover:text-accent transition-colors">Approach</a></li>
-                <li><a href="#about" className="hover:text-accent transition-colors">Founder</a></li>
+                <li><a href="#capabilities" className="hover:text-accent transition-colors inline-flex items-center min-h-[44px]">What We Do</a></li>
+                <li><a href="#product" className="hover:text-accent transition-colors inline-flex items-center min-h-[44px]">Product</a></li>
+                <li><a href="#approach" className="hover:text-accent transition-colors inline-flex items-center min-h-[44px]">Approach</a></li>
+                <li><a href="#about" className="hover:text-accent transition-colors inline-flex items-center min-h-[44px]">Founder</a></li>
               </ul>
               <div className="mt-8 text-[10px] uppercase tracking-[0.25em] text-accent">Featured Work</div>
               <ul className="mt-4 space-y-3 text-sm text-background/80">
-                <li><a href="https://signyourmclan.co.za" target="_blank" rel="noopener noreferrer" className="hover:text-accent transition-colors">Sign Your Clan — Most Awarded Campaign, iPendoring 2026</a></li>
+                <li><a href="https://signyourclan.co.za" target="_blank" rel="noopener noreferrer" className="hover:text-accent transition-colors inline-flex items-center min-h-[44px]">Sign Your Clan — Most Awarded Campaign, iPendoring 2026</a></li>
               </ul>
             </div>
             <div className="md:col-span-4">
               <div className="text-[10px] uppercase tracking-[0.25em] text-accent">Contact</div>
               <ul className="mt-5 space-y-3 text-sm text-background/80">
-                <li><a href="mailto:admin@handsoncreatives.co.za" className="hover:text-accent transition-colors">admin@handsoncreatives.co.za</a></li>
-                <li><a href="tel:+27784708240" className="hover:text-accent transition-colors">+27 78 470 8240</a></li>
+                <li><a href="mailto:admin@handsoncreatives.co.za" className="hover:text-accent transition-colors inline-flex items-center min-h-[44px]">admin@handsoncreatives.co.za</a></li>
+                <li><a href="tel:+27784708240" className="hover:text-accent transition-colors inline-flex items-center min-h-[44px]">+27 78 470 8240</a></li>
                 <li>Sinosteel Plaza, Johannesburg, South Africa</li>
               </ul>
               <a href="#contact" className="mt-6 inline-flex items-center gap-2 rounded-full bg-accent text-accent-foreground px-5 py-3 text-sm font-medium hover:scale-[1.03] transition-transform">

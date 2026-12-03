@@ -1,8 +1,15 @@
 import { useState } from "react";
 import { Navbar } from "@/components/Navbar";
 import { Reveal } from "@/components/Reveal";
+import { useSeo } from "@/hooks/use-seo";
 
 export function Request() {
+  useSeo({
+    title: "Request a Review - Work With Hands On Creatives",
+    description:
+      "Request a review from Hands On Creatives. We work with organisations ready to integrate South African Sign Language and inclusion into their systems.",
+    path: "/request",
+  });
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
 
   return (
@@ -59,26 +66,26 @@ export function Request() {
               <div className="grid sm:grid-cols-2 gap-6">
                 <label className="block">
                   <span className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground">Your name</span>
-                  <input required name="name" type="text" className="mt-2 w-full rounded-lg border border-border bg-background px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-accent" />
+                  <input required name="name" type="text" className="mt-2 min-h-[44px] w-full rounded-lg border border-border bg-background px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-accent" />
                 </label>
                 <label className="block">
                   <span className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground">Your role</span>
-                  <input required name="role" type="text" className="mt-2 w-full rounded-lg border border-border bg-background px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-accent" />
+                  <input required name="role" type="text" className="mt-2 min-h-[44px] w-full rounded-lg border border-border bg-background px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-accent" />
                 </label>
               </div>
               <div className="grid sm:grid-cols-2 gap-6">
                 <label className="block">
                   <span className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground">Organisation</span>
-                  <input required name="org" type="text" className="mt-2 w-full rounded-lg border border-border bg-background px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-accent" />
+                  <input required name="org" type="text" className="mt-2 min-h-[44px] w-full rounded-lg border border-border bg-background px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-accent" />
                 </label>
                 <label className="block">
                   <span className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground">Work email</span>
-                  <input required name="email" type="email" className="mt-2 w-full rounded-lg border border-border bg-background px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-accent" />
+                  <input required name="email" type="email" className="mt-2 min-h-[44px] w-full rounded-lg border border-border bg-background px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-accent" />
                 </label>
               </div>
               <label className="block">
                 <span className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground">The systemic challenge you're trying to solve</span>
-                <textarea required name="challenge" rows={6} className="mt-2 w-full rounded-lg border border-border bg-background px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-accent" placeholder="Be specific. What isn't working? What outcome are you trying to achieve?" />
+                <textarea required name="challenge" rows={6} className="mt-2 min-h-[44px] w-full rounded-lg border border-border bg-background px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-accent" placeholder="Be specific. What isn't working? What outcome are you trying to achieve?" />
               </label>
               <button
                 type="submit"
@@ -89,7 +96,7 @@ export function Request() {
                 <span aria-hidden className="transition-transform group-hover:translate-x-0.5">→</span>
               </button>
               <p className="text-[11px] text-muted-foreground text-center">
-                Or email <a className="underline" href="mailto:admin@handsoncreatives.co.za">admin@handsoncreatives.co.za</a> directly.
+                Or email <a className="underline inline-flex items-center min-h-[44px]" href="mailto:admin@handsoncreatives.co.za">admin@handsoncreatives.co.za</a> directly.
               </p>
             </form>
           </Reveal>

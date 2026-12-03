@@ -1,4 +1,11 @@
+import { useSeo } from "@/hooks/use-seo";
 export function NotFound() {
+  useSeo({
+    title: "Page Not Found",
+    description: "The page you are looking for does not exist or has been moved.",
+    path: "/404",
+    robots: "noindex",
+  });
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
